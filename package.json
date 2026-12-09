@@ -1,0 +1,57 @@
+{
+  "name": "codeforge-ai-practice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered coding practice platform: built-in, AI-generated and web-grounded problems solved in a Monaco editor with sandboxed browser runners.",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "postinstall": "node scripts/build-assets.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "check:bundle": "node scripts/check-client-bundle.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build && npm run check:bundle",
+    "predev": "node scripts/build-assets.mjs",
+    "prebuild": "node scripts/build-assets.mjs",
+    "assets": "node scripts/build-assets.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.1",
+    "@monaco-editor/react": "^4.7.0",
+    "@tanstack/react-query": "^5.104.1",
+    "monaco-editor": "^0.57.0",
+    "next": "^16.3.8",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-hook-form": "^7.89.0",
+    "server-only": "^0.0.1",
+    "sql.js": "^1.14.2",
+    "sucrase": "^3.35.1",
+    "zod": "^4.6.5",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.4.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.8",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "dompurify": "^3.4.16"
+  }
+}
